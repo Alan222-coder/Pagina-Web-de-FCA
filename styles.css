@@ -1,12 +1,35 @@
-/* Estilos generales */
-body {
+/* ================== ESTILOS GENERALES ================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
     margin: 0;
+    padding: 0;
     font-family: Arial, sans-serif;
     background-color: #2E3A5C;
     color: #F4F4F4;
+    overflow-x: hidden;
 }
 
-/* Header */
+/* Fondo fijo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("F16.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: -1;
+    pointer-events: none;
+    filter: brightness(0.42) grayscale(100%);
+}
+
+/* ================== HEADER ================== */
 header {
     display: flex;
     align-items: center;
@@ -19,48 +42,51 @@ header {
 header img {
     position: absolute;
     left: 20px;
-    width: 80px;
+    width: clamp(48px, 8vw, 80px);
     height: auto;
 }
 
 header h1 {
-    font-size: 2.5em;
+    font-size: clamp(1.4rem, 3.5vw, 2.5rem);
     color: #F4C542;
     margin: 0;
-}
-
-/* Sección principal */
-main {
-    padding: 30px;
     text-align: center;
 }
 
-/* Texto descriptivo */
+/* ================== MAIN ================== */
+main {
+    padding: 30px 0;
+    text-align: center;
+}
+
 main p {
     max-width: 800px;
     margin: 10px auto;
     line-height: 1.6;
+    word-break: break-word;
 }
 
-/* Grid de carreras */
+/* ================== GRID CARRERAS ================== */
 .carreras-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* Desktop: 2 columnas */
     gap: 20px;
-    padding: 30px;
+    padding: 0 15px;
+    margin: 0 auto;
 }
 
 .carrera-box {
-    background: rgba(34, 49, 63, 0.85); /* azul oscuro traslúcido */
+    background: rgba(34, 49, 63, 0.95);
     color: #F4F4F4;
     padding: 20px;
     border-radius: 10px;
     text-align: left;
     min-height: 150px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12); /* sombra suave */
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    overflow: hidden;
 }
 
-/* Footer */
+/* ================== FOOTER ================== */
 footer {
     background-color: #1C1C1C;
     text-align: center;
@@ -69,170 +95,259 @@ footer {
     margin-top: 40px;
 }
 
-
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("F16.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center ;
-    z-index: -1;
-    pointer-events: none;
-    filter: brightness(0.4) grayscale(100%);
-}
-
+/* ================== LINKS CON IMAGEN ================== */
 .img-link {
-  display: inline-block;
-  border: 3px solid #ccc; /* borde gris */
-  border-radius: 12px;    /* esquinas redondeadas */
-  overflow: hidden;       /* recorta lo que se salga */
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* sombra */
-  transition: transform 0.3s, box-shadow 0.3s;
-  text-align: center;     /* centra la imagen dentro del link */
-  margin: 20px auto;      /* margen automático para centrar */
-}
-
-.img-link:hover {
-  transform: scale(1.05); /* agrandar un poco */
-  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-  border-color: #007bff; /* cambia el borde al pasar */
+    display: inline-block;
+    max-width: 250px;
+    width: 100%;
+    margin: 16px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .img-link img {
-  display: block;
-  width: 250px; /* tamaño fijo */
-  height: auto;
-  margin: auto; /* centra la imagen dentro */
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
-/* Si quieres centrar todo el <a> en la página */
-.center-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.img-link:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    border-color: #007bff;
 }
 
+/* ================== MAPA RESPONSIVE ================== */
+.map-responsive {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
 
-.carrera-item{
-    font-size: 1.5rem; /* Aumenta el tamaño del texto */
-    font-weight: bold;  /* Opcional: que se vea más destacado */
-    background: linear-gradient(90deg, #00c6ff, #0072ff); /* Degradado horizontal azul */
-    -webkit-background-clip: text; /* Hace que el degradado aplique solo al texto */
-    background-clip: text; /* Estándar para compatibilidad */
-    -webkit-text-fill-color: transparent; /* Necesario para mostrar el degradado */
-    margin-bottom: 10px; /* Espacio entre elementos */
+.map-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+}
+
+/* ================== GRADIENTES DE TEXTO ================== */
+.carrera-item {
+    font-size: 1.3rem;
+    font-weight: bold;
+    background: linear-gradient(90deg,#00c6ff,#0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
 }
 
 .tecnicatura-item {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: bold;
-    background: linear-gradient(90deg, #ff512f, #f09819); /* rojo a naranja */
+    background: linear-gradient(90deg,#ff512f,#f09819);
     -webkit-background-clip: text;
-    background-clip: text;
     -webkit-text-fill-color: transparent;
-    color: transparent; /* Para compatibilidad con Firefox */
+    background-clip: text;
+    color: transparent;
     margin-bottom: 10px;
 }
 
 .requisito-item {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: bold;
-    background: linear-gradient(90deg, #ff6a00, #ff0000); /* naranja fuerte a rojo */
+    background: linear-gradient(90deg,#ff6a00,#ff0000);
     -webkit-background-clip: text;
-    background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
     color: transparent;
     margin-bottom: 8px;
 }
+
 .titulo-item {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     font-weight: bold;
-    background: linear-gradient(90deg, #8e2de2, #ff6a88); /* violeta a rosa */
+    background: linear-gradient(90deg,#8e2de2,#ff6a88);
     -webkit-background-clip: text;
-    background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
     color: transparent;
     margin-bottom: 12px;
 }
 
-.mapa {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    margin-top: 20px;
-}
+/* ================== MEDIA QUERIES ================== */
 
-
-
-/* Ajustes para tablets */
+/* Tablets (max-width 1024px) */
 @media (max-width: 1024px) {
-    header h1 {
-        font-size: 2em;
-    }
-
+    header h1 { font-size: 1.8rem; }
+    .carrera-box { padding: 16px; }
+    .map-responsive { max-width: 700px; }
     .carreras-grid {
-        grid-template-columns: 1fr 1fr; /* Sigue siendo 2 columnas */
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas */
         gap: 15px;
-    }
-
-    .carrera-box {
-        padding: 15px;
     }
 }
 
-/* Ajustes para celulares */
+/* Móviles (max-width 768px) */
 @media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        text-align: center;
-        padding: 15px;
+    body::before { display: none; }
+    header { flex-direction: column; padding: 12px; }
+    header img { position: static; margin-bottom: 8px; width: 60px; }
+    header h1 { font-size: 1.4rem; text-align:center; }
+    main { padding: 12px 0; }
+    .carreras-grid { 
+        grid-template-columns: 1fr; /* 1 columna */
+        gap: 12px;
+        padding: 0 12px;
     }
-
-    header img {
-        position: static;
-        margin-bottom: 10px;
-        width: 60px;
-    }
-
-    header h1 {
-        font-size: 1.8em;
-    }
-
-    main {
-        padding: 20px;
-    }
-
-    .carreras-grid {
-        grid-template-columns: 1fr; /* Una sola columna */
-        gap: 15px;
-        padding: 15px;
-    }
-
-    .carrera-box {
-        text-align: center;
-        font-size: 0.95em;
-    }
-
-    footer {
-        font-size: 0.9em;
-        padding: 15px;
-    }
-
-    body::before {
-        width: 100%;  /* Que la imagen de fondo no desborde en pantallas chicas */
-        background-size: cover;
-        background-position: center;
-    }
-    
-    
+    .carrera-box { text-align: left; padding: 12px; font-size: 0.95rem; }
+    .img-link { margin: 12px auto; }
 }
 
 
+/* ================== TITULOS COLORES DIFERENTES ================== */
+.titulo-item h2 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    
+}   
+
+.titulo-item:nth-child(1) h2 {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(2) h2 {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(3) h2 {
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(4) h2 {
+    background: linear-gradient(90deg, #11998e, #38ef7d);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+
+.titulo-item:nth-child(5) h2 {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(6) h2 {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(7) h2 {
+    background: linear-gradient(90deg, #43cea2, #185a9d);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(8) h2 {
+    background: linear-gradient(90deg, #f953c6, #b91d73);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+/* Para los títulos siguientes, se puede repetir o variar colores */
+.titulo-item:nth-child(n+9) h2 {
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(1) h2 {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(2) h2 {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(3) h2 {
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.titulo-item:nth-child(4) h2 {
+    background: linear-gradient(90deg, #11998e, #38ef7d);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+/* y así sucesivamente para los siguientes títulos */
+.titulo-item:nth-child(n+5) h2 {
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+}
+
+.carrera-item h3,
+.tecnicatura-item h3 {
+    background: linear-gradient(90deg, #e0eafc, #cfdef3); /* gris claro a azul claro */
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for compatibility */
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-size: 1.7rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("F16.png"); /* Cambia por el nombre de tu imagen */
+    background-repeat: no-repeat;
+    background-size: contain; /* O 'cover' si quieres que ocupe todo */
+    background-position: center center;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.3; /* Ajusta la transparencia */
+}
